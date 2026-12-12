@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BASS6 — create. collab. collide.</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050407;--plum:#1a1024;--dull:#5b3f8c;--haze:#9b86c4;--chrome:#e9e4f3;--ember:#ff8a4c;--pop:#c9a6ff;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--chrome);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,"Arial Black",Impact,sans-serif;margin:0;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.chrome{background:linear-gradient(180deg,#fff 0%,var(--chrome) 35%,var(--haze) 62%,var(--dull) 80%,var(--ember) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(155,134,196,.45))}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:20px 0 80px;background:radial-gradient(circle at 20% 15%,rgba(255,60,172,.28),transparent 45%),radial-gradient(circle at 85% 80%,rgba(168,85,255,.45),transparent 50%),radial-gradient(ellipse at 50% 100%,rgba(255,138,76,.25),transparent 55%)}
+.hero .wrap{text-align:center}
+.hero h1{font-size:clamp(3.2rem,14vw,10rem);font-weight:900;letter-spacing:-.04em;}
+.hero h1 em{font-style:normal;display:block;color:var(--ink);background:linear-gradient(90deg,#ff3cac,#c9a6ff,#ff8a4c);padding:.06em .22em .1em;width:fit-content;margin:10px auto 0;transform:rotate(-2.5deg);border-radius:14px}
+.tag{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(.9rem,2.6vw,1.2rem);margin:28px auto 0;max-width:34ch;color:var(--pop)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{font-family:Unbounded,sans-serif;font-weight:800;font-size:.85rem;text-decoration:none;padding:15px 26px;border-radius:999px;background:linear-gradient(90deg,#ff3cac,#ff8a4c);color:var(--ink);transition:transform .2s;box-shadow:0 8px 30px rgba(255,60,172,.4)}
+.btn.alt{background:transparent;color:var(--chrome);border:2px solid var(--pop);box-shadow:none}
+.btn:hover{transform:rotate(-3deg) scale(1.05)}
+/* ticker */
+.ticker{overflow:hidden;background:linear-gradient(90deg,#ff3cac,#c9a6ff,#ff8a4c);color:var(--ink);transform:rotate(-1.5deg);margin:-10px -10px 0;padding:12px 0;font-family:Unbounded,sans-serif;font-weight:800;font-size:1.05rem;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+h2{font-size:clamp(2rem,6.5vw,4.2rem);font-weight:900;letter-spacing:-.03em;margin-bottom:24px}
+.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:60ch;color:#cfc7e0}
+/* crew */
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:40px}
+.crew div{padding:26px 22px 30px;border-radius:30px 30px 6px 30px;background:linear-gradient(160deg,var(--plum),#0d0813);border:1.5px solid rgba(155,134,196,.35)}
+.crew div:nth-child(even){border-radius:30px 6px 30px 30px;transform:translateY(14px)}
+.crew h3{font-size:1.15rem;margin-bottom:10px}
+.crew p{margin:0;font-size:.95rem;color:#b9afd0}
+/* offer */
+.offer{background:var(--plum);border-radius:40px;padding:44px 26px;margin:0 12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:34px;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;font-family:Unbounded,sans-serif;font-weight:900;font-size:3.2rem;color:transparent;-webkit-text-stroke:2px var(--haze)}
+.steps b{font-family:Unbounded,sans-serif;display:block;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pills span{padding:11px 20px;border-radius:999px;font-weight:700;border:2px solid var(--dull);background:rgba(91,63,140,.25)}
+.pills span:nth-child(3n){background:var(--pop);color:var(--ink);border-color:var(--pop)}
+/* goal */
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:34px}
+.goals article{padding:34px 28px;border-radius:32px;border:1.5px solid var(--dull)}
+.goals article:first-child{background:linear-gradient(150deg,var(--dull),var(--plum))}
+.goals h3{font-size:1.5rem;margin-bottom:12px}
+.goals p{margin:0;color:#d6cee8}
+/* contact */
+.contact{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(91,63,140,.6),transparent 65%)}
+.contact h2{font-size:clamp(2.6rem,11vw,7rem)}
+.people{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:34px 0}
+.people a{text-decoration:none;padding:20px 30px;border-radius:26px;background:var(--plum);border:1.5px solid var(--haze);min-width:220px}
+.people b{display:block;font-family:Unbounded,sans-serif;font-size:1.05rem}
+.people span{color:var(--pop);font-weight:700}
+.links{display:flex;flex-direction:column;gap:6px;align-items:center;font-weight:700}
+.links a{color:var(--pop);display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.links svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{text-align:center;padding:30px 22px 50px;color:#8a7fa3;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+        <h1 class="chrome">Make noise.<em>Get seen.</em></h1>
+    <p class="tag">Bass6 is a crew of creators building a stage for yours.</p>
+    <div class="cta"><a class="btn" href="#contact">Collab with us</a><a class="btn alt" href="#about">See what we do</a></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>REELS ✦ MUSIC ✦ FASHION ✦ TALENT ✦ NGO WORK ✦ COLLABS ✦ REELS ✦ MUSIC ✦ FASHION ✦ TALENT ✦ NGO WORK ✦ COLLABS ✦ REELS ✦ MUSIC ✦ FASHION ✦ TALENT ✦ NGO WORK ✦ COLLABS ✦ REELS ✦ MUSIC ✦ FASHION ✦ TALENT ✦ NGO WORK ✦ COLLABS ✦ </div></div>
+
+<section id="about"><div class="wrap">
+  <h2 class="chrome">One brand. Six skill sets.</h2>
+  <p class="lead">Bass6 is a team of makers who each bring a different craft. Together we give creative people a platform to show up, get seen and build with us.</p>
+  <div class="crew">
+    <div><h3>Cinematographers</h3><p>The ones behind the lens. Shots that look as good as they feel.</p></div>
+    <div><h3>Designers</h3><p>Visuals, covers and looks that make people stop scrolling.</p></div>
+    <div><h3>Social media managers</h3><p>Posting, timing and growing the page so your work travels.</p></div>
+    <div><h3>Communicators</h3><p>Voices that connect the brand, the talent and the audience.</p></div>
+    <div><h3>Music producers</h3><p>Beats and sound that give every project its own energy.</p></div>
+    <div><h3>Market researchers</h3><p>We study what lands, so your content reaches the right people.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap offer">
+  <h2 class="chrome">Your reel. Our page.</h2>
+  <p class="lead">Creative individuals get a real platform here. You bring the talent, we bring the team.</p>
+  <ol class="steps">
+    <li><b>We shoot your reel</b>Our cinematographers and designers make it look sharp.</li>
+    <li><b>We post it together</b>It goes live in collaboration with the Bass6 page.</li>
+    <li><b>You get the faces</b>The faces of the brand feature with you, so your work gets seen by our audience.</li>
+  </ol>
+  <div class="pills"><span>Music</span><span>Fashion</span><span>Talent</span><span>Collabs</span><span>Reels</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="chrome">Where we’re headed</h2>
+  <div class="goals">
+    <article><h3>Our own production house</h3><p>Everything we do builds toward one goal: a production house of our own, run by the crew that built it.</p></article>
+    <article><h3>Work for the right cause</h3><p>Along the way we’ll do NGO work for causes that matter, and use our page to back them.</p></article>
+    <article><h3>Music, fashion and talent</h3><p>We’ll keep posting about music, fashion and talent, and give the people behind them a spotlight.</p></article>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2 class="chrome">Let’s collide.</h2>
+  <p class="lead" style="margin:0 auto">Got a skill, a project or a vibe? Reach out to the crew.</p>
+  <div class="people">
+    <a href="tel:+919179666566"><b>Nitya Pandit</b><span>+91 9179666566</span></a>
+    <a href="tel:+917869879993"><b>Komal Sor</b><span>+91 78698 79993</span></a>
+  </div>
+  <div class="links">
+    <a href="mailto:ft.bass6@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l9 6 9-6"/></svg>ft.bass6@gmail.com</a>
+    <a href="https://www.instagram.com/ft.bass6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg>ft.bass6</a>
+    
+  </div>
+</div></section>
+
+<footer>© 2026 Bass6. Create. Collab. Collide.</footer>
+</body>
+</html>
